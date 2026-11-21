@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Blog: sistema</title>
-  <meta name="description" content="">
+  <title>Sistema para restaurante | Blog | Danilo Josué</title>
+  <meta name="description" content="Planejamento do backend e arquitetura de um sistema de gestão para restaurantes.">
   <meta name="keywords" content="">
 
   <link href="assets/img/Foguete.gif" rel="icon">
@@ -78,6 +78,10 @@
     .diagram-box:hover img { opacity: 0.88; }
 
     /* quando é placeholder (sem imagem) */
+    /* caixas ainda sem imagem ficam ocultas no site publicado.
+       Apague esta regra para visualizar os espaços reservados. */
+    .diagram-box.placeholder { display: none; }
+
     .diagram-box.placeholder {
       padding: 38px 28px;
       text-align: center;
@@ -179,10 +183,18 @@
       user-select: none;
     }
 
-    .modal-nav:hover { background: rgba(230,51,34,0.7); border-color: transparent; }
-    .modal-nav.disabled { opacity: 0.2; pointer-events: none; }
-    #modal-prev { left: 14px; }
-    #modal-next { right: 14px; }
+    .modal-nav:hover { 
+    background: rgba(230,51,34,0.7); 
+    border-color: transparent; }
+    .modal-nav.disabled { 
+    opacity: 0.2; 
+    pointer-events: none; }
+
+    #modal-prev { 
+    left: 14px; }
+
+    #modal-next { 
+    right: 14px; }
 
     /* contador */
     #img-modal-counter {
@@ -272,36 +284,17 @@
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
       <a href="index.html" class="logo d-flex align-items-center">
-        <h1 class="sitename">Portifolio</h1>
+        <h1 class="sitename">Portfólio</h1>
       </a>
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Início</a></li>
           <li><a href="Conhecimentos.html">Conhecimentos</a></li>
           <li><a href="portfolio.html">Projetos</a></li>
-          <li class="dropdown">
-            <a href="#"><span>Blogs</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown"><a href="#" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="Banco-de-dados.html">Banco de dados</a></li>
-              <li class="dropdown">
-                <a href="POO.html"><span>POO</span><i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="POO.html">POO</a></li>
-                  <li><a href="#">Polimofismo</a></li>
-                  <li><a href="#">abstração</a></li>
-                  <li><a href="#">Encapsulamento</a></li>
-                  <li><a href="#">Herança</a></li>
-                </ul>
-              </li>
-              <li><a href="services.html">Python</a></li>
-              <li><a href="Compiladores.html">Compiladores</a></li>
-              <li class="dropdown">
-                <a href="sistema.html"><span>Sistema</span><i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="POO.html">Back-end</a></li>
-                  <li><a href="#">Integracões</a></li>
-                </ul>
-              </li>
+              <li><a href="sistema.html">Sistema para restaurante</a></li>
             </ul>
           </li>
         </ul>
@@ -327,8 +320,8 @@
       <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><a href="index.html">Home</a></li>
-            <li class="current">Blogs</li>
+            <li><a href="index.html">Início</a></li>
+            <li class="current">Sistema para restaurante</li>
           </ol>
         </div>
       </nav>
@@ -421,7 +414,7 @@
               </div>
             </div>
 
-            <!-- ======= BAZUKAOPS ======= -->
+
             <h3 class="resume-title">Proposta da Central de Operações — BazukaOPS</h3>
 
             <div class="resume-item">
@@ -430,7 +423,7 @@
               <p>Essa fragmentação causa atrasos, erros de pedido, perda de informação e sobrecarga da equipe. O objetivo do BazukaOPS é eliminar exatamente esse problema, reunindo tudo em uma única tela de operações centralizada.</p>
 
               <div class="diagram-box" data-caption="Visão geral da central de operações BazukaOPS">
-                <img src="assets/img/KDscentral.png" alt="Central de operações">
+                <img src="assets/img/KDscentral.png" alt="Central de operações KDS">
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
               </div>
             </div>
@@ -452,8 +445,8 @@
               <p>Cada pedido aparece como um card com o nome do cliente, os itens solicitados, o canal de origem, o valor total e o tempo decorrido desde que chegou. O operador avança o pedido de uma coluna para a próxima com um único clique, mantendo toda a equipe alinhada sobre o que está acontecendo.</p>
               <p>Para facilitar o trabalho em dias de alto volume, há uma barra de busca no topo que filtra as comandas em todas as colunas simultaneamente, tanto pelo nome do cliente quanto pelo número do pedido.</p>
 
-              <div class="diagram-box placeholder" data-caption="KDS com as 4 colunas: Em Preparo · Pronto · Em Rota · Entregue">
-                <img src="assets/img/KDscentral.png" alt="">
+              <div class="diagram-box" data-caption="KDS com as 4 colunas: Em Preparo · Pronto · Em Rota · Entregue">
+                <img src="assets/img/KDscentral.png" alt="Central de operações KDS">
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
               </div>
             </div>
@@ -497,8 +490,8 @@
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
               </div>
 
-              <div class="diagram-box placeholder" data-caption="Modal de finalização com as 8 opções de pagamento e opção de divisão">
-                <img src="assets/img/Formas de pagamento.png" alt="">
+              <div class="diagram-box" data-caption="Modal de finalização com as 8 opções de pagamento e opção de divisão">
+                <img src="assets/img/Formas de pagamento.png" alt="Tela de formas de pagamento">
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
               </div>
             </div>
@@ -508,8 +501,8 @@
               <p>Todos os pedidos concluídos ficam registrados na aba Finalizadas, com informações de cliente, endereço, itens, total e a forma de pagamento utilizada. Essa aba funciona como um histórico do turno, permitindo que o operador consulte qualquer pedido do dia com facilidade.</p>
               <p>Se por algum motivo for necessário reabrir um pedido que já foi finalizado — uma entrega que voltou, um erro no registro, um pagamento que não foi confirmado — o operador pode fazer isso com um único clique. O pedido retorna automaticamente para a coluna "Em Preparo" do KDS, pronto para ser reprocessado.</p>
 
-              <div class="diagram-box placeholder" data-caption="Aba Finalizadas — histórico do turno com todas as comandas concluídas e botão Reabrir">
-                Foto da aba Finalizadas — grid de comandas concluídas e botão Reabrir
+              <div class="diagram-box" data-caption="Aba Finalizadas — histórico do turno com todas as comandas concluídas e botão Reabrir">
+                <img src="assets/img/Finalizados.png" alt="Aba de comandas finalizadas">
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
               </div>
             </div>
@@ -520,8 +513,8 @@
               <p>Quando um item é desativado, ele desaparece imediatamente do cardápio digital público que o cliente acessa. Na tela de operações o item continua visível para a equipe, porém marcado claramente como inativo, facilitando a reativação quando o produto voltar a estar disponível.</p>
               <p>Além do controle de disponibilidade, o operador também pode adicionar novos itens ao cardápio, editar nome, descrição, preço e imagem de produtos existentes ou remover itens que não fazem mais parte do menu.</p>
 
-              <div class="diagram-box placeholder" data-caption="Grid do cardápio — item ativo vs item desativado com badge DESATIVADO">
-                Foto do cardápio digital — item ativo e item desativado lado a lado
+              <div class="diagram-box" data-caption="Grid do cardápio — item ativo vs item desativado com badge DESATIVADO">
+                <img src="assets/img/Cardapio digital.png" alt="Cardápio digital com item ativo e item desativado">
                 <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
               </div>
 
@@ -660,7 +653,7 @@
             </div>
 
             <div class="resume-item">
-              <h1>Cardapio</h1>
+              <h1>Cardápio</h1>
               <p><em>Outro ponto importante do sistema será a criação de um painel administrativo exclusivo para o proprietário do restaurante.</em></p>
               <p>PA ideia é permitir que o dono tenha controle total sobre o funcionamento do sistema, podendo realizar alterações sem depender de suporte técnico externo.</p>
               <h3>Nesse painel será possível, por exemplo:</h3>
@@ -683,13 +676,12 @@
 
   <footer id="footer" class="footer dark-background">
     <div class="container">
-      <h3 class="sitename">Portifolio</h3>
-      <p>Minha redes sociais</p>
+      <h3 class="sitename">Portfólio</h3>
+      <p>Minhas redes sociais</p>
       <div class="social-links d-flex justify-content-center">
-        <a href="https://github.com/DaniloJSlima"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/danilo-josu%C3%A9-274b83291/"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/DaniloJSlima" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/danilo-josu%C3%A9-274b83291/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
       </div>
-      <div class="container"><div class="credits"></div></div>
     </div>
   </footer>
 
