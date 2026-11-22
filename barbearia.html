@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Sistema para barbearia | Blog | Danilo Josué</title>
+  <meta name="description" content="Sistema web de agendamento para barbearia em Python, Flask e PostgreSQL: requisitos, arquitetura, modelagem UML, testes e telas.">
+  <meta name="keywords" content="">
+
+  <link href="assets/img/Foguete.gif" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    /* ============================
+       BASE DO BLOG
+    ============================ */
+    .resume p { line-height: 1.7; margin-bottom: 15px; }
+    .resume ul, .resume ol { margin-bottom: 15px; }
+    .resume li { margin-bottom: 8px; }
+    .resume .resume-item h4 { font-size: 22px; margin-bottom: 12px; font-weight: 600; }
+    .resume-title { margin-top: 40px; }
+    .resume img { width: 100%; max-width: 900px; height: auto; display: block; margin: 25px auto; border-radius: 10px; }
+    .resume pre { background: #111111; border-left: 5px solid #d4a24c; color: #ddd; padding: 20px; border-radius: 10px; overflow-x: auto; margin: 20px 0; }
+    .resume code { color: #e8c27a; font-family: monospace; font-size: 14px; }
+    .resume-item { margin-bottom: 35px; }
+
+    :root {
+      --accent: #d4a24c;
+      --accent-hover: #b8862b;
+      --accent-glow: rgba(212, 162, 76, 0.3);
+    }
+
+    .resume-title { color: var(--accent); position: relative; padding-bottom: 12px; }
+    .resume-title:after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--accent); border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      .resume img { margin: 20px auto; }
+      .resume pre { font-size: 13px; }
+    }
+
+    /* ============================
+       DIAGRAM-BOX clicável
+    ============================ */
+    .diagram-box {
+      border: 2px dashed #d4a24c;
+      margin: 28px 0;
+      border-radius: 10px;
+      color: #d4a24c;
+      background: rgba(212, 162, 76, 0.05);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      transition: box-shadow 0.22s, border-color 0.22s;
+    }
+
+    .diagram-box:hover {
+      box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.28);
+    }
+
+    /* quando tem imagem ela ocupa 100% da caixa */
+    .diagram-box img {
+      width: 100%; height: auto;
+      display: block; margin: 0;
+      border-radius: 0;
+      transition: opacity 0.18s;
+    }
+
+    .diagram-box:hover img { opacity: 0.88; }
+
+    /* quando é placeholder (sem imagem) */
+    /* caixas ainda sem imagem ficam ocultas no site publicado.
+       Apague esta regra para visualizar os espaços reservados. */
+    .diagram-box.placeholder { display: none; }
+
+    .diagram-box.placeholder {
+      padding: 38px 28px;
+      text-align: center;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    /* ícone de lupa */
+    .zoom-hint {
+      position: absolute;
+      bottom: 9px; right: 11px;
+      background: rgba(212, 162, 76, 0.82);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s;
+    }
+
+    .diagram-box:hover .zoom-hint,
+    .screenshot:hover .zoom-hint { opacity: 1; }
+
+    /* screenshot clicável */
+    .screenshot {
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 6px;
+      background: #111;
+      cursor: pointer;
+      transition: box-shadow 0.22s;
+      position: relative;
+      overflow: hidden;
+      display: block;
+    }
+
+    .screenshot:hover { box-shadow: 0 0 0 3px rgba(212,162,76,0.32); }
+
+    .screenshot img { border-radius: 6px; }
+
+    /* ============================
+       MODAL DE IMAGEM
+    ============================ */
+    #img-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.93);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    #img-modal-overlay.open { display: flex; }
+
+    /* botão fechar */
+    #img-modal-close {
+      position: fixed;
+      top: 16px; right: 18px;
+      width: 40px; height: 40px;
+      background: rgba(212, 162, 76, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100001;
+      transition: background 0.18s, transform 0.18s;
+    }
+
+    #img-modal-close:hover { background: #b8862b; transform: scale(1.1); }
+
+    /* setas de navegação */
+    .modal-nav {
+      position: fixed;
+      top: 50%; transform: translateY(-50%);
+      width: 46px; height: 46px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100001;
+      transition: background 0.18s;
+      user-select: none;
+    }
+
+    .modal-nav:hover { 
+    background: rgba(212,162,76,0.7); 
+    border-color: transparent; }
+    .modal-nav.disabled { 
+    opacity: 0.2; 
+    pointer-events: none; }
+
+    #modal-prev { 
+    left: 14px; }
+
+    #modal-next { 
+    right: 14px; }
+
+    /* contador */
+    #img-modal-counter {
+      position: fixed;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.45);
+      font-size: 0.75rem;
+      z-index: 100001;
+      pointer-events: none;
+      letter-spacing: 1px;
+    }
+
+    /* conteúdo central */
+    #img-modal-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 92vw;
+      cursor: default;
+    }
+
+    #img-modal-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.7);
+      display: block;
+    }
+
+    /* placeholder no modal */
+    #img-modal-placeholder {
+      display: none;
+      color: #f0f0f0;
+      font-size: 1rem;
+      text-align: center;
+      padding: 44px 36px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      border: 2px dashed #d4a24c;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    /* legenda */
+    #img-modal-caption {
+      margin-top: 14px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* atalho ESC */
+    #esc-hint {
+      position: fixed;
+      bottom: 14px; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.22);
+      font-size: 0.7rem;
+      pointer-events: none;
+      z-index: 100001;
+      white-space: nowrap;
+    }
+
+    /* ============================
+       COMPONENTES DA PÁGINA DA BARBEARIA
+    ============================ */
+    .resume { --accent-color: #d4a24c; }  /* linha do tempo e marcadores em dourado */
+    .resume-title:first-of-type { margin-top: 10px; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 16px 20px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: var(--surface-color); font-size: 15px; }
+    .project-meta span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: rgba(250,250,250,.5); margin-bottom: 2px; }
+    .project-meta a { color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
+    .kpis div { padding: 16px; border-radius: 12px; background: rgba(212,162,76,.08); border: 1px solid rgba(212,162,76,.25); }
+    .kpis strong { display: block; font-family: var(--heading-font); font-size: 28px; color: #fff; line-height: 1.1; }
+    .kpis span { font-size: 13.5px; color: rgba(250,250,250,.65); }
+    .profiles, .issues, .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0 24px; }
+    .profiles > div, .issues > div, .tool-grid > div { padding: 18px 20px; border-radius: 12px; background: var(--surface-color); border: 1px solid rgba(255,255,255,.07); }
+    .profiles i { font-size: 20px; color: var(--accent); }
+    .profiles h5, .issues h5 { font-size: 17px; font-weight: 700; margin: 8px 0 6px; }
+    .issues h5 { margin-top: 0; color: var(--accent); }
+    .profiles p, .issues p { font-size: 14.5px; margin: 0; color: rgba(250,250,250,.75); }
+    .tool-grid > div { padding: 14px 18px; }
+    .tool-grid strong { display: block; color: #fff; }
+    .tool-grid span { font-size: 14px; color: rgba(250,250,250,.65); }
+    .resume ul.checks { list-style: none; padding-left: 0; }
+    .resume ul.checks li:before { content: "\2713"; color: #6fcf8a; font-weight: 700; margin-right: 10px; }
+    .diagram-box { background: #fff; border-style: solid; border-width: 1px; border-color: rgba(212,162,76,.4); }
+    .screenshot { margin: 22px 0; }
+    .repo-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #111 !important; font-weight: 600; }
+    .repo-link:hover { background: #b8862b; }
+    @media (max-width: 768px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .profiles, .issues, .tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body class="resume-page">
+
+  <!-- MODAL GLOBAL DE IMAGEM -->
+  <div id="img-modal-overlay" onclick="handleOverlayClick(event)">
+    <button id="img-modal-close" onclick="closeModal()" title="Fechar (Esc)">&times;</button>
+    <button class="modal-nav" id="modal-prev" onclick="navModal(-1, event)">&#8249;</button>
+    <button class="modal-nav" id="modal-next" onclick="navModal(1, event)">&#8250;</button>
+    <div id="img-modal-counter"></div>
+
+    <div id="img-modal-box">
+      <img id="img-modal-img" src="" alt="">
+      <div id="img-modal-placeholder"></div>
+      <div id="img-modal-caption"></div>
+    </div>
+
+    <div id="esc-hint">ESC para fechar &nbsp;&middot;&nbsp; &#8592; &#8594; para navegar</div>
+  </div>
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1 class="sitename">Danilo Josué<span>.</span></h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="Conhecimentos.html">Conhecimentos</a></li>
+          <li><a href="portfolio.html">Projetos</a></li>
+          <li class="dropdown"><a href="#" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="Banco-de-dados.html">Banco de dados</a></li>
+              <li><a href="sistema.html">Sistema para restaurante</a></li>
+              <li><a href="barbearia.html">Sistema para barbearia</a></li>
+            </ul>
+          </li>
+          <li class="nav-cta"><a href="https://github.com/DaniloJSlima" target="_blank" rel="noopener"><i class="bi bi-github"></i>GitHub</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title" data-aos="fade">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>Sistema web de agendamento para barbearia</h1>
+              <p class="mb-0">Um projeto em Python e Flask em que o cliente marca horário pela internet, o barbeiro acompanha a própria agenda e o dono enxerga o faturamento. Aqui eu mostro como planejei, modelei, construí e testei o sistema.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="index.html">Início</a></li>
+            <li class="current">Sistema para barbearia</li>
+          </ol>
+        </div>
+      </nav>
+    </div>
+
+    <section id="resume" class="resume section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="project-meta">
+              <div><span>Stack</span>Python · Flask · PostgreSQL</div>
+              <div><span>Status</span>Em desenvolvimento</div>
+              <div><span>Código</span><a href="https://github.com/DaniloJSlima/Barbearia" target="_blank" rel="noopener">GitHub <i class="bi bi-box-arrow-up-right"></i></a></div>
+            </div>
+
+            <div class="kpis">
+              <div><strong>31/31</strong><span>testes aprovados</span></div>
+              <div><strong>21</strong><span>rotas</span></div>
+              <div><strong>19</strong><span>telas</span></div>
+              <div><strong>3</strong><span>tabelas no banco</span></div>
+            </div>
+
+            <!-- ======================= O PROBLEMA ======================= -->
+            <h3 class="resume-title">O problema</h3>
+
+            <div class="resume-item">
+              <p>Em muitas barbearias a marcação de horário ainda é feita por telefone ou WhatsApp. Isso gera horários duplicados, clientes que esquecem o atendimento, faltas que ninguém registra e pouca visibilidade sobre quanto a barbearia faturou no dia ou no mês.</p>
+              <p>A proposta do sistema é centralizar a agenda em um só lugar e garantir, por regra de negócio, que <strong>um mesmo barbeiro nunca tenha dois atendimentos sobrepostos</strong>.</p>
+
+              <div class="screenshot" data-caption="Página inicial com os serviços, preços e a equipe">
+                <img src="assets/img/barbearia/inicio.png" alt="Página inicial do sistema da barbearia">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <!-- ======================= PERFIS ======================= -->
+            <h3 class="resume-title">Quem usa o sistema</h3>
+
+            <div class="resume-item">
+              <p>O sistema tem quatro perfis de acesso, e cada um enxerga apenas o que precisa:</p>
+              <div class="profiles">
+                <div><i class="bi bi-eye"></i><h5>Visitante</h5><p>Vê a página inicial, os serviços e a equipe. Pode criar uma conta ou entrar.</p></div>
+                <div><i class="bi bi-person"></i><h5>Cliente</h5><p>Consulta horários livres, agenda, cancela agendamentos futuros e vê o histórico.</p></div>
+                <div><i class="bi bi-scissors"></i><h5>Barbeiro</h5><p>Acompanha a agenda do dia e registra se o atendimento foi concluído, se o cliente faltou ou se foi cancelado.</p></div>
+                <div><i class="bi bi-shield-lock"></i><h5>Administrador</h5><p>Tudo o que o barbeiro faz, mais o painel de indicadores e o cadastro de serviços e usuários.</p></div>
+              </div>
+
+              <p>O diagrama de casos de uso resume essas funcionalidades. O Cliente herda os casos de uso do Visitante, e o Administrador herda os do Barbeiro.</p>
+              <div class="diagram-box" data-caption="Diagrama de casos de uso">
+                <img src="assets/img/barbearia/casos-de-uso.png" alt="Diagrama de casos de uso">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Regras de negócio principais</h4>
+              <ul>
+                <li>A barbearia funciona de segunda a sábado, das 9h às 19h, com horários a cada 30 minutos (tudo configurável).</li>
+                <li>O serviço precisa terminar antes do horário de fechamento.</li>
+                <li>Um barbeiro não pode ter dois agendamentos ativos com horários sobrepostos.</li>
+                <li>Só é possível agendar com até 30 dias de antecedência.</li>
+                <li>O preço é copiado para o agendamento no momento da marcação, então um reajuste depois não altera o histórico.</li>
+                <li>Um agendamento finalizado (concluído, faltou ou cancelado) não pode mudar de situação.</li>
+                <li>O faturamento considera apenas atendimentos concluídos.</li>
+              </ul>
+            </div>
+
+            <!-- ======================= FERRAMENTAS ======================= -->
+            <h3 class="resume-title">Ferramentas utilizadas</h3>
+
+            <div class="resume-item">
+              <p>Escolhi ferramentas gratuitas, de código aberto e muito usadas no mercado:</p>
+              <div class="tool-grid">
+                <div><strong>Python 3.11</strong><span>Linguagem de toda a aplicação</span></div>
+                <div><strong>Flask 3.1</strong><span>Rotas, sessões e organização em blueprints</span></div>
+                <div><strong>Jinja2</strong><span>Templates que geram as páginas HTML</span></div>
+                <div><strong>SQLAlchemy 2.1</strong><span>ORM: mapeia as classes para tabelas</span></div>
+                <div><strong>Alembic / Flask-Migrate</strong><span>Migrações que criam e versionam o banco</span></div>
+                <div><strong>Flask-Login</strong><span>Sessão do usuário e proteção de rotas</span></div>
+                <div><strong>PostgreSQL 18</strong><span>Banco de dados relacional</span></div>
+                <div><strong>HTML5 e CSS3</strong><span>Telas responsivas, sem framework de CSS</span></div>
+              </div>
+              <p>Para o ambiente usei macOS, VS Code, pyenv, venv, Homebrew, Git e GitHub. Também usei o Claude Code como assistente de programação na implementação, na depuração e nos testes.</p>
+            </div>
+
+            <!-- ======================= ARQUITETURA ======================= -->
+            <h3 class="resume-title">Arquitetura</h3>
+
+            <div class="resume-item">
+              <p>O sistema segue a arquitetura cliente-servidor: o navegador faz uma requisição HTTP, o Flask processa, consulta o PostgreSQL e devolve a página HTML já montada. Por dentro, o código é dividido em camadas inspiradas no padrão <strong>MVC</strong>:</p>
+              <ul>
+                <li><strong>Model</strong> (<code>app/models/</code>): as classes <code>Usuario</code>, <code>Servico</code> e <code>Agendamento</code>, mapeadas para tabelas.</li>
+                <li><strong>View</strong> (<code>app/templates/</code>): 19 templates Jinja2 e uma folha de estilos.</li>
+                <li><strong>Controller</strong> (<code>app/routes/</code>): 4 blueprints (<code>main</code>, <code>auth</code>, <code>agendamentos</code> e <code>admin</code>) que recebem as requisições e chamam as regras de negócio.</li>
+                <li><strong>Regras de negócio</strong> (<code>agenda.py</code>): cálculo de horários livres e verificação de conflitos.</li>
+              </ul>
+
+              <div class="diagram-box" data-caption="Arquitetura geral do sistema">
+                <img src="assets/img/barbearia/arquitetura.png" alt="Diagrama de arquitetura do sistema">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+
+              <p>A aplicação é criada pela função <code>create_app()</code> (padrão <em>application factory</em>). Isso permite criar uma instância apontando para um banco de testes, o que usei para validar o sistema.</p>
+
+              <pre><code>barbearia/
+├── run.py            ponto de entrada
+├── config.py         configuração lida das variáveis de ambiente
+├── migrations/       migrações do banco (Alembic)
+└── app/
+    ├── __init__.py   create_app(): monta a aplicação
+    ├── models/       usuario.py · servico.py · agendamento.py
+    ├── routes/       main.py · auth.py · agendamentos.py · admin.py
+    ├── agenda.py     cálculo de horários livres e conflitos
+    ├── seguranca.py  proteção CSRF e controle por papel
+    ├── templates/    19 templates Jinja2
+    └── static/css/   style.css</code></pre>
+            </div>
+
+            <!-- ======================= MODELAGEM ======================= -->
+            <h3 class="resume-title">Modelagem do software</h3>
+
+            <div class="resume-item">
+              <h4>Diagrama de classes</h4>
+              <p>O domínio tem três classes. <code>Agendamento</code> é a classe central: ela se relaciona duas vezes com <code>Usuario</code> (uma como cliente e outra como barbeiro) e uma vez com <code>Servico</code>.</p>
+              <div class="diagram-box" data-caption="Diagrama de classes">
+                <img src="assets/img/barbearia/classes.png" alt="Diagrama de classes">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Modelo de dados</h4>
+              <p>As tabelas foram criadas apenas por migrações, sem SQL manual, então o banco pode ser recriado igual em qualquer máquina. As restrições ficam no próprio banco: preço não negativo, duração positiva, fim depois do início, e-mail único e chaves estrangeiras.</p>
+              <div class="diagram-box" data-caption="Diagrama entidade-relacionamento (modelo físico)">
+                <img src="assets/img/barbearia/der.png" alt="Diagrama entidade-relacionamento">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Ciclo de vida de um agendamento</h4>
+              <p>Todo agendamento nasce como <em>agendado</em> e termina em exatamente uma de três situações: <em>concluído</em>, <em>faltou</em> ou <em>cancelado</em>. Depois de finalizado, ele não volta atrás.</p>
+              <div class="diagram-box" data-caption="Diagrama de estados do agendamento">
+                <img src="assets/img/barbearia/estados.png" alt="Diagrama de estados do agendamento">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Como um agendamento é confirmado</h4>
+              <p>O processo tem duas etapas: primeiro o cliente consulta os horários livres, depois confirma um deles. Na confirmação, o sistema trava a linha do barbeiro no banco (<code>SELECT … FOR UPDATE</code>) e só então verifica o horário de novo. Assim, se dois clientes tentarem o mesmo horário ao mesmo tempo, o segundo espera o primeiro terminar e recebe o aviso de que o horário ficou indisponível.</p>
+              <div class="diagram-box" data-caption="Diagrama de sequência: realizar agendamento">
+                <img src="assets/img/barbearia/sequencia.png" alt="Diagrama de sequência do agendamento">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <!-- ======================= ALGORITMO ======================= -->
+            <h3 class="resume-title">O cálculo dos horários livres</h3>
+
+            <div class="resume-item">
+              <p>O coração do sistema é a função <code>horarios_disponiveis</code>. Ela percorre o expediente em passos de 30 minutos e mantém só os horários em que o serviço inteiro cabe antes do fechamento, que ainda não passaram e que não batem com nenhum agendamento do barbeiro.</p>
+              <p>Dois intervalos <code>[a, b)</code> e <code>[c, d)</code> se sobrepõem quando <code>a &lt; d</code> e <code>c &lt; b</code>. A mesma condição é usada na consulta SQL que procura conflitos.</p>
+
+              <pre><code>função horarios_disponiveis(barbeiro, serviço, dia):
+    se o dia não é de funcionamento ou está fora do período permitido:
+        retornar lista vazia
+    abertura   ← dia às HORA_ABERTURA
+    fechamento ← dia às HORA_FECHAMENTO
+    ocupados   ← agendamentos "agendado" do barbeiro no dia
+    livres ← [ ]
+    slot ← abertura
+    enquanto slot + duração ≤ fechamento:
+        fim ← slot + duração
+        se slot > agora e nenhum a ∈ ocupados tem (a.inicio &lt; fim e a.fim &gt; slot):
+            adicionar slot em livres
+        slot ← slot + INTERVALO_AGENDA_MIN
+    retornar livres</code></pre>
+
+              <p><strong>Exemplo:</strong> um serviço de 60 minutos, das 9h às 19h, tem 19 horários possíveis. Se já existe um atendimento das 10h às 11h, os horários das 9h30, 10h e 10h30 somem, e o das 11h volta a ficar livre.</p>
+
+              <div class="screenshot" data-caption="Novo agendamento: os horários das 10h00, 10h30 e 14h00 não aparecem porque o barbeiro já está ocupado">
+                <img src="assets/img/barbearia/agendamento.png" alt="Tela de novo agendamento com os horários livres">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <!-- ======================= SEGURANÇA ======================= -->
+            <h3 class="resume-title">Segurança</h3>
+
+            <div class="resume-item">
+              <ul>
+                <li><strong>Senhas:</strong> guardadas apenas como hash scrypt. Nem o administrador vê a senha original.</li>
+                <li><strong>Proteção CSRF:</strong> todo formulário precisa devolver um token aleatório da sessão. Sem ele, a requisição é recusada.</li>
+                <li><strong>Controle de acesso:</strong> cada rota confere o papel do usuário, e cada ação confere o dono do registro (o cliente só cancela os próprios agendamentos).</li>
+                <li><strong>Redirecionamento seguro:</strong> depois do login, o sistema só redireciona para páginas dele mesmo.</li>
+                <li><strong>Segredos fora do código:</strong> a senha do banco e a chave secreta ficam em variáveis de ambiente.</li>
+              </ul>
+            </div>
+
+            <!-- ======================= PROBLEMAS ======================= -->
+            <h3 class="resume-title">Problemas que encontrei no caminho</h3>
+
+            <div class="resume-item">
+              <div class="issues">
+                <div>
+                  <h5>“No module named 'psycopg'”</h5>
+                  <p>O SQLAlchemy 2.1 passou a usar o driver psycopg 3 por padrão, mas o projeto tinha o psycopg2. Resolvi convertendo o endereço do banco para <code>postgresql+psycopg2://</code>.</p>
+                </div>
+                <div>
+                  <h5>Erro 403 na porta 5000</h5>
+                  <p>No macOS, a porta 5000 é usada pelo AirPlay. Configurei o servidor para a porta 5001.</p>
+                </div>
+                <div>
+                  <h5>78 segundos para iniciar</h5>
+                  <p>O projeto estava numa pasta sincronizada com o iCloud, e boa parte do ambiente virtual estava só na nuvem. Com os arquivos locais, a inicialização caiu para cerca de 1,5 segundo.</p>
+                </div>
+                <div>
+                  <h5>Faturamento do mês errado</h5>
+                  <p>Os testes mostraram que o cálculo ignorava atendimentos com data depois de hoje. Corrigi o filtro para pegar o mês inteiro.</p>
+                </div>
+              </div>
+              <p>Uma lição desse projeto: boa parte do trabalho em software está em entender o ambiente onde o código roda, e não só em escrever o código.</p>
+            </div>
+
+            <!-- ======================= TESTES ======================= -->
+            <h3 class="resume-title">Testes</h3>
+
+            <div class="resume-item">
+              <p>Escrevi um roteiro de testes de ponta a ponta que cria um banco PostgreSQL temporário, aplica as migrações, cadastra um administrador, um barbeiro e um serviço, e simula a navegação dos três perfis: cadastro, login, agendamento, tentativas de quebrar as regras e acessos indevidos. No fim, o banco temporário é apagado.</p>
+              <p>A última execução teve <strong>31 verificações, todas aprovadas</strong>. Alguns exemplos:</p>
+              <ul class="checks">
+                <li>Formulário sem token CSRF é recusado (HTTP 400)</li>
+                <li>Cliente não acessa a área administrativa nem a agenda do barbeiro (HTTP 403)</li>
+                <li>Um agendamento às 10h bloqueia 9h30, 10h e 10h30 e libera 11h</li>
+                <li>Agendamento em horário conflitante é recusado</li>
+                <li>Serviço que terminaria depois do fechamento é recusado</li>
+                <li>O painel mostra o faturamento do atendimento concluído</li>
+              </ul>
+            </div>
+
+            <!-- ======================= TELAS ======================= -->
+            <h3 class="resume-title">Telas do sistema</h3>
+
+            <div class="resume-item">
+              <h4>Meus horários</h4>
+              <p>O cliente vê os próximos agendamentos, pode cancelar os que ainda não começaram e consulta o histórico.</p>
+              <div class="screenshot" data-caption="Meus horários: próximos agendamentos e histórico do cliente">
+                <img src="assets/img/barbearia/meus-horarios.png" alt="Tela Meus horários">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Agenda do barbeiro</h4>
+              <p>O barbeiro navega entre os dias, vê o total previsto e o realizado e registra o resultado de cada atendimento.</p>
+              <div class="screenshot" data-caption="Agenda diária do barbeiro, com totais e registro de atendimentos">
+                <img src="assets/img/barbearia/agenda-barbeiro.png" alt="Agenda diária do barbeiro">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <div class="resume-item">
+              <h4>Painel administrativo</h4>
+              <p>O dono acompanha os atendimentos e o faturamento do dia e do mês, as faltas, o faturamento por barbeiro e os serviços mais pedidos.</p>
+              <div class="screenshot" data-caption="Painel administrativo com indicadores do dia e do mês">
+                <img src="assets/img/barbearia/painel-admin.png" alt="Painel administrativo">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+              <div class="screenshot" data-caption="Administração de serviços">
+                <img src="assets/img/barbearia/admin-servicos.png" alt="Administração de serviços">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+              <div class="screenshot" data-caption="Administração de usuários, com filtro por papel">
+                <img src="assets/img/barbearia/admin-usuarios.png" alt="Administração de usuários">
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
+              </div>
+            </div>
+
+            <!-- ======================= PRÓXIMOS PASSOS ======================= -->
+            <h3 class="resume-title">Próximos passos</h3>
+
+            <div class="resume-item">
+              <ul>
+                <li>Lembretes automáticos por e-mail ou WhatsApp</li>
+                <li>Horários e folgas individuais por barbeiro e bloqueio de feriados</li>
+                <li>Pagamento online e programa de fidelidade</li>
+                <li>Testes com pytest rodando em integração contínua</li>
+                <li>Publicação em um servidor de produção</li>
+              </ul>
+              <p><a class="repo-link" href="https://github.com/DaniloJSlima/Barbearia" target="_blank" rel="noopener"><i class="bi bi-github"></i> Ver o código no GitHub</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <h3 class="sitename">Danilo Josué</h3>
+      <p>Minhas redes sociais</p>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://github.com/DaniloJSlima" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/danilo-josu%C3%A9-274b83291/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- ================================
+       MODAL — JAVASCRIPT
+  ================================ -->
+  <script>
+    let modalItems   = [];  // lista de todos os elementos clicáveis em ordem
+    let currentIdx   = 0;
+
+    // Monta o índice varrendo a página na ordem do DOM
+    function buildIndex() {
+      modalItems = [];
+      document.querySelectorAll('.diagram-box, .screenshot').forEach(el => {
+        const img     = el.querySelector('img');
+        const caption = el.getAttribute('data-caption') || (img ? img.getAttribute('alt') : '') || '';
+        const isPlaceholder = el.classList.contains('placeholder');
+        // texto descritivo para placeholders
+        const text = isPlaceholder
+          ? el.childNodes[0]?.textContent?.trim() || caption
+          : '';
+        modalItems.push({
+          el,
+          src:     img && !isPlaceholder ? img.src : null,
+          caption,
+          text
+        });
+      });
+    }
+
+    function openModal(idx) {
+      buildIndex();
+      currentIdx = Math.max(0, Math.min(idx, modalItems.length - 1));
+      renderModal();
+      document.getElementById('img-modal-overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModal() {
+      const item    = modalItems[currentIdx];
+      const imgEl   = document.getElementById('img-modal-img');
+      const holdEl  = document.getElementById('img-modal-placeholder');
+      const capEl   = document.getElementById('img-modal-caption');
+      const counter = document.getElementById('img-modal-counter');
+
+      if (item.src) {
+        imgEl.src           = item.src;
+        imgEl.alt           = item.caption;
+        imgEl.style.display = 'block';
+        holdEl.style.display = 'none';
+      } else {
+        imgEl.style.display  = 'none';
+        holdEl.textContent   = item.text || item.caption;
+        holdEl.style.display = 'block';
+      }
+
+      capEl.textContent = item.caption;
+      counter.textContent = (currentIdx + 1) + ' de ' + modalItems.length;
+
+      // estado dos botões de navegação
+      document.getElementById('modal-prev').classList.toggle('disabled', currentIdx === 0);
+      document.getElementById('modal-next').classList.toggle('disabled', currentIdx === modalItems.length - 1);
+    }
+
+    function navModal(dir, e) {
+      e.stopPropagation();
+      const next = currentIdx + dir;
+      if (next >= 0 && next < modalItems.length) {
+        currentIdx = next;
+        renderModal();
+      }
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('img-modal-overlay')) closeModal();
+    }
+
+    function closeModal() {
+      document.getElementById('img-modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Teclado: ESC fecha, setas navegam
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('img-modal-overlay').classList.contains('open')) return;
+      if (e.key === 'Escape')      closeModal();
+      if (e.key === 'ArrowRight' && currentIdx < modalItems.length - 1) { currentIdx++; renderModal(); }
+      if (e.key === 'ArrowLeft'  && currentIdx > 0)                     { currentIdx--; renderModal(); }
+    });
+
+    // Vincula clique a cada elemento clicável
+    document.addEventListener('DOMContentLoaded', () => {
+      buildIndex();
+      document.querySelectorAll('.diagram-box, .screenshot').forEach((el, idx) => {
+        el.addEventListener('click', e => {
+          if (e.target.closest('a, button')) return; // ignora cliques em links
+          openModal(idx);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
