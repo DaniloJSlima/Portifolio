@@ -78,10 +78,6 @@
     .diagram-box:hover img { opacity: 0.88; }
 
     /* quando é placeholder (sem imagem) */
-    /* caixas ainda sem imagem ficam ocultas no site publicado.
-       Apague esta regra para visualizar os espaços reservados. */
-    .diagram-box.placeholder { display: none; }
-
     .diagram-box.placeholder {
       padding: 38px 28px;
       text-align: center;
@@ -260,6 +256,35 @@
       z-index: 100001;
       white-space: nowrap;
     }
+
+    /* ============================
+       STATUS DO PROJETO E LEGENDAS
+    ============================ */
+    .project-status { padding: 22px 24px; margin-bottom: 10px; border-radius: 12px; background: var(--surface-color); border: 1px solid rgba(255,255,255,.08); }
+    .project-status h4 { font-size: 19px; font-weight: 700; margin-bottom: 14px; }
+    .project-status .status-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .project-status ul { padding-left: 18px; margin: 10px 0 0; font-size: 14.5px; }
+    .project-status > p { margin: 14px 0 0; font-size: 13.5px; color: rgba(250,250,250,.6); }
+    .badge-done, .badge-plan { display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .badge-done { color: #86efac; background: rgba(34,197,94,.12); }
+    .badge-plan { color: #fcd34d; background: rgba(234,179,8,.12); }
+    @media (max-width: 768px) { .project-status .status-cols { grid-template-columns: 1fr; } }
+
+    /* legenda visível abaixo de cada imagem */
+    .diagram-box[data-caption]::after,
+    .screenshot[data-caption]::after {
+      content: attr(data-caption);
+      display: block;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(250,250,250,.7);
+      background: #111;
+    }
+    .diagram-box[data-caption] .zoom-hint, .screenshot[data-caption] .zoom-hint { bottom: 48px; }
+    .resume ol.flow { list-style: none; padding: 0; counter-reset: passo; }
+    .resume ol.flow li { counter-increment: passo; position: relative; padding: 10px 14px 10px 50px; margin-bottom: 8px; border-radius: 10px; background: var(--surface-color); border: 1px solid rgba(255,255,255,.07); }
+    .resume ol.flow li::before { content: counter(passo); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); }
   </style>
 </head>
 
@@ -291,7 +316,7 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="Conhecimentos.html">Conhecimentos</a></li>
           <li><a href="portfolio.html">Projetos</a></li>
-          <li class="dropdown"><a href="#" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown"><a href="blog.html" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="Banco-de-dados.html">Banco de dados</a></li>
               <li><a href="sistema.html">Sistema para restaurante</a></li>
@@ -313,6 +338,7 @@
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
               <h1>Planejamento do Backend e Arquitetura de um Sistema de Gestão para Restaurante</h1>
+              <p class="post-meta"><i class="bi bi-calendar3"></i> Publicado em <time datetime="2026-01-15">15/01/2026</time> · Atualizado em 30/11/2026 · 12 min de leitura</p>
               <p class="mb-0">Essa é uma explicação sobre o grande sistema de restaurante chamado Bazuka Burger. Aqui vamos explorar as partes interna e externa do desenvolvimento, envolvendo integrações de sistemas como: 99 food, FoodDelivery e iFood.</p>
               <p class="mb-0">Vou explicar as ferramentas que eu utilizei para realizar todo o processo.</p>
             </div>
@@ -323,6 +349,7 @@
         <div class="container">
           <ol>
             <li><a href="index.html">Início</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li class="current">Sistema para restaurante</li>
           </ol>
         </div>
@@ -333,6 +360,29 @@
       <div class="container">
         <div class="row">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="project-status">
+              <h4>Em que pé está o projeto</h4>
+              <div class="status-cols">
+                <div>
+                  <span class="badge-done"><i class="bi bi-check-circle"></i> Pronto (interface)</span>
+                  <ul>
+                    <li>Site público: hero animado, destaques, modal de personalização e mapa de entrega</li>
+                    <li>BazukaOPS: KDS, alertas de tempo, edição de comanda, finalização com pagamento, histórico e controle do cardápio</li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="badge-plan"><i class="bi bi-hourglass-split"></i> Em planejamento</span>
+                  <ul>
+                    <li>Backend: pedidos, financeiro, estoque e banco de dados</li>
+                    <li>Integração com WhatsApp, iFood e 99Food</li>
+                    <li>Despacho e rotas de entrega</li>
+                    <li>Painel do proprietário</li>
+                  </ul>
+                </div>
+              </div>
+              <p>As telas existem só no frontend, ainda sem backend. As seções de Chats, Dashboard e Configurações descrevem como os módulos vão funcionar.</p>
+            </div>
 
             <h3 class="resume-title">Processo inicial de desenvolvimento do sistema</h3>
 
@@ -435,10 +485,7 @@
               <p>O BazukaOPS é o painel interno do restaurante, acessado apenas pela equipe. Ele funciona como uma central de comando onde o operador consegue visualizar e gerenciar todos os pedidos em andamento, controlar o cardápio em tempo real, se comunicar com clientes de diferentes plataformas e acompanhar os números do dia, sem sair de uma única tela.</p>
               <p>A interface foi construída no mesmo estilo visual do site público do Bazuka Burger, com suporte a tema escuro e tema claro, garantindo que a identidade do projeto seja consistente em todas as telas do sistema.</p>
 
-              <div class="diagram-box placeholder" data-caption="Fluxograma — estrutura dos módulos do BazukaOPS e como eles se conectam">
-                Fluxograma — estrutura dos módulos do BazukaOPS e como eles se conectam
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Fluxograma — estrutura dos módulos do BazukaOPS e como eles se conectam -->
             </div>
 
             <div class="resume-item">
@@ -449,7 +496,7 @@
 
               <div class="diagram-box" data-caption="KDS com as 4 colunas: Em Preparo · Pronto · Em Rota · Entregue">
                 <img src="assets/img/KDscentral.png" alt="Central de operações KDS">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
               </div>
             </div>
 
@@ -487,14 +534,11 @@
               <p>Para pedidos não pagos, o operador seleciona a forma de pagamento dentre as opções disponíveis: PIX, Cartão de Crédito, Cartão de Débito, Dinheiro, Vale Refeição, Voucher, Fiado e 99Pay. Ao selecionar dinheiro, aparece um campo para registrar o valor para troco.</p>
               <p>Existe ainda a possibilidade de dividir o pagamento entre duas formas diferentes. Por exemplo, parte em PIX e o restante em dinheiro. O sistema calcula automaticamente o valor da segunda forma com base no que foi informado na primeira, evitando erros de cálculo manual.</p>
 
-              <div class="diagram-box placeholder" data-caption="Fluxograma — três caminhos possíveis na finalização: já pago / pagamento único / pagamento dividido">
-                Fluxograma — já pago · pagamento único · pagamento dividido entre 2 formas
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Fluxograma — três caminhos possíveis na finalização: já pago / pagamento único / pagamento dividido -->
 
               <div class="diagram-box" data-caption="Modal de finalização com as 8 opções de pagamento e opção de divisão">
                 <img src="assets/img/Formas de pagamento.png" alt="Tela de formas de pagamento">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
               </div>
             </div>
 
@@ -505,7 +549,7 @@
 
               <div class="diagram-box" data-caption="Aba Finalizadas — histórico do turno com todas as comandas concluídas e botão Reabrir">
                 <img src="assets/img/Finalizados.png" alt="Aba de comandas finalizadas">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
               </div>
             </div>
 
@@ -517,13 +561,10 @@
 
               <div class="diagram-box" data-caption="Grid do cardápio — item ativo vs item desativado com badge DESATIVADO">
                 <img src="assets/img/Cardapio digital.png" alt="Cardápio digital com item ativo e item desativado">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
+                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ampliar</div>
               </div>
 
-              <div class="diagram-box placeholder" data-caption="Fluxograma — ciclo de vida de um item: criação, ativação, desativação e remoção">
-                Fluxograma — ciclo de vida de um item do cardápio
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Fluxograma — ciclo de vida de um item: criação, ativação, desativação e remoção -->
             </div>
 
             <div class="resume-item">
@@ -532,15 +573,9 @@
               <p>O módulo de Chats do BazukaOPS centraliza as conversas do WhatsApp, iFood e 99Food em uma única interface. O operador vê todas as conversas na barra lateral, com indicadores de mensagens não lidas, e pode alternar entre elas sem sair da tela de operações.</p>
               <p>Para agilizar o atendimento, há um conjunto de respostas rápidas pré-configuradas com as mensagens mais usadas no dia a dia: confirmação de pedido recebido, aviso de que o pedido saiu para entrega, confirmação de entrega, informação sobre o horário de funcionamento, entre outras.</p>
 
-              <div class="diagram-box placeholder" data-caption="Central de Chats — sidebar com 3 canais e conversa do WhatsApp aberta">
-                Foto da tela de Chats — sidebar de canais e conversa do WhatsApp aberta
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Central de Chats — sidebar com 3 canais e conversa do WhatsApp aberta -->
 
-              <div class="diagram-box placeholder" data-caption="Fluxograma — caminho de um pedido do WhatsApp até a finalização no sistema">
-                Fluxograma — pedido pelo WhatsApp → comanda → KDS → finalização
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Fluxograma — caminho de um pedido do WhatsApp até a finalização no sistema -->
             </div>
 
             <div class="resume-item">
@@ -548,10 +583,7 @@
               <p>O Dashboard oferece uma visão rápida do desempenho do restaurante no turno atual. Ele exibe quatro indicadores principais: total de pedidos realizados no dia, faturamento acumulado, ticket médio por pedido e tempo médio de preparo.</p>
               <p>Abaixo dos indicadores, há um gráfico de distribuição que mostra de onde os pedidos estão chegando — WhatsApp, iFood ou 99Food — e uma lista dos itens mais vendidos no dia.</p>
 
-              <div class="diagram-box placeholder" data-caption="Dashboard — 4 indicadores, gráfico de origem por canal e top itens do dia">
-                Foto do Dashboard — 4 indicadores, gráfico de canais e ranking de top itens
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Dashboard — 4 indicadores, gráfico de origem por canal e top itens do dia -->
             </div>
 
             <div class="resume-item">
@@ -559,20 +591,21 @@
               <p>A tela de Configurações centraliza todos os parâmetros operacionais do restaurante. O operador pode definir os horários de abertura e fechamento para cada dia da semana de forma independente, ativando ou desativando cada período conforme necessário.</p>
               <p>Na parte de configurações de delivery, é possível ajustar o raio máximo de entrega em quilômetros, a taxa de entrega cobrada, o valor mínimo de pedido e o tempo estimado informado ao cliente.</p>
 
-              <div class="diagram-box placeholder" data-caption="Tela de Configurações — horários por dia da semana e parâmetros de delivery">
-                Foto das Configurações — toggles de horário e campos de raio, taxa e pedido mínimo
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Tela de Configurações — horários por dia da semana e parâmetros de delivery -->
             </div>
 
             <div class="resume-item">
               <h4>Visão geral do fluxo completo de um pedido no sistema</h4>
               <p>Para entender como todas as partes se conectam, vale visualizar o caminho completo que um pedido percorre dentro do BazukaOPS, desde o momento em que o cliente faz o pedido até a entrega confirmada e o pagamento registrado.</p>
 
-              <div class="diagram-box placeholder" data-caption="Fluxograma principal — caminho completo de um pedido no BazukaOPS">
-                Fluxograma completo — canal → comanda → KDS (preparo → pronto → rota → entregue) → finalização → histórico
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Ver</div>
-              </div>
+              <!-- imagem pendente: Fluxograma principal — caminho completo de um pedido no BazukaOPS -->
+              <ol class="flow">
+                <li>Pedido chega por um canal (site, WhatsApp, iFood ou 99Food)</li>
+                <li>Vira uma comanda</li>
+                <li>KDS: Em Preparo → Pronto → Em Rota → Entregue</li>
+                <li>Finalização e pagamento</li>
+                <li>Histórico de finalizados</li>
+              </ol>
 
               <p>Cada etapa desse fluxo é gerenciada por um módulo diferente do sistema, mas o operador não precisa navegar entre telas para acompanhar o pedido: o KDS mantém tudo visível em um único lugar.</p>
             </div>
@@ -616,7 +649,7 @@
               <p><em>Outro ponto importante é a integração com plataformas de delivery. A ideia é conectar o sistema com serviços como o iFood e o 99Food.</em></p>
               <p>Atualmente, muitos restaurantes precisam utilizar vários aplicativos diferentes ao mesmo tempo para acompanhar pedidos e responder clientes. Isso gera confusão e reduz a eficiência do atendimento.</p>
               <p>A proposta do sistema é criar uma espécie de central unificada de pedidos, onde todas as solicitações, independentemente da plataforma de origem, sejam exibidas dentro do próprio sistema.</p>
-              <h3>O fluxo funcionaria da seguinte forma:</h3>
+              <h5>O fluxo funcionaria da seguinte forma:</h5>
               <ol>
                 <li>O cliente realiza um pedido em uma plataforma de delivery.</li>
                 <li>A plataforma envia os dados do pedido através de uma API.</li>
@@ -627,23 +660,22 @@
             </div>
 
             <div class="resume-item">
-              <h1>Sistema de despacho e rotas de entrega</h1>
+              <h4>Sistema de despacho e rotas de entrega</h4>
               <p><em>Outro recurso planejado é um sistema para auxiliar no despacho dos pedidos e no cálculo de rotas de entrega.</em></p>
               <p>Para isso, é possível utilizar serviços de mapas como o Google Maps Platform ou soluções baseadas no OpenStreetMap.</p>
-              <h3>Com essa integração, o sistema poderá:</h3>
+              <h5>Com essa integração, o sistema poderá:</h5>
               <ul>
                 <li>calcular rotas de entrega automaticamente</li>
                 <li>estimar o tempo de chegada do entregador</li>
                 <li>organizar melhor o fluxo de entregas</li>
               </ul>
-              <p>Dessa forma, os funcionários precisam utilizar apenas uma única interface para gerenciar todos os pedidos.</p>
             </div>
 
             <div class="resume-item">
-              <h1>Painel administrativo para o proprietário</h1>
+              <h4>Painel administrativo para o proprietário</h4>
               <p><em>Outro ponto importante do sistema será a criação de um painel administrativo exclusivo para o proprietário do restaurante.</em></p>
               <p>A ideia é permitir que o dono tenha controle total sobre o funcionamento do sistema, podendo realizar alterações sem depender de suporte técnico externo.</p>
-              <h3>Nesse painel será possível, por exemplo:</h3>
+              <h5>Nesse painel será possível, por exemplo:</h5>
               <ul>
                 <li>alterar o nome do restaurante</li>
                 <li>modificar produtos e preços</li>
@@ -651,22 +683,19 @@
                 <li>gerenciar usuários e permissões</li>
                 <li>visualizar relatórios financeiros</li>
               </ul>
-              <p>Dessa forma, os funcionários precisam utilizar apenas uma única interface para gerenciar todos os pedidos.</p>
             </div>
 
             <div class="resume-item">
-              <h1>Cardápio</h1>
-              <p><em>Outro ponto importante do sistema será a criação de um painel administrativo exclusivo para o proprietário do restaurante.</em></p>
-              <p>PA ideia é permitir que o dono tenha controle total sobre o funcionamento do sistema, podendo realizar alterações sem depender de suporte técnico externo.</p>
-              <h3>Nesse painel será possível, por exemplo:</h3>
+              <h4>Cardápio conectado ao backend</h4>
+              <p><em>Hoje o cardápio digital e o controle de itens no BazukaOPS existem só na interface. O próximo passo é ligar os dois a um banco de dados.</em></p>
+              <p>Com o backend, cada produto passa a ter um único cadastro, usado ao mesmo tempo pelo site do cliente e pelo painel da equipe. Quando o operador desativa um item no BazukaOPS, ele some do cardápio do site na hora, sem precisar editar o código.</p>
+              <h5>O que o backend do cardápio vai precisar:</h5>
               <ul>
-                <li>alterar o nome do restaurante</li>
-                <li>modificar produtos e preços</li>
-                <li>criar ou editar setores do KDS</li>
-                <li>gerenciar usuários e permissões</li>
-                <li>visualizar relatórios financeiros</li>
+                <li>cadastro de produtos com nome, descrição, preço, imagem e categoria</li>
+                <li>status de disponibilidade (ativo ou desativado) sincronizado com o site</li>
+                <li>adicionais e opções de personalização de cada item</li>
+                <li>histórico de preços, para que um reajuste não altere pedidos antigos</li>
               </ul>
-              <p>Dessa forma, os funcionários precisam utilizar apenas uma única interface para gerenciar todos os pedidos.</p>
             </div>
 
           </div>

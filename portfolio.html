@@ -40,7 +40,7 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="Conhecimentos.html">Conhecimentos</a></li>
           <li><a href="portfolio.html" class="active">Projetos</a></li>
-          <li class="dropdown"><a href="#"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown"><a href="blog.html"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="Banco-de-dados.html">Banco de dados</a></li>
               <li><a href="sistema.html">Sistema para restaurante</a></li>
@@ -87,81 +87,123 @@
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Sistema Barbearia.png" class="img-fluid" alt="Sistema de agendamento para barbearia">
-                <div class="portfolio-info">
-                  <p>Sistema de agendamento para barbearia (Flask + PostgreSQL)</p>
-                  <a href="assets/img/portfolio/Sistema Barbearia.png" title="Sistema de agendamento para barbearia" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="barbearia.html" title="Ver o artigo do projeto" class="details-link"><i class="bi bi-link-45deg"></i></a>
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/Sistema Barbearia.png" class="glightbox project-thumb" data-gallery="projetos" title="Sistema de agendamento para barbearia">
+                  <img src="assets/img/portfolio/Sistema Barbearia.png" class="img-fluid" alt="Sistema de agendamento para barbearia" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>Sistema de agendamento para barbearia</h3>
+                  <p>Sistema web em que o cliente marca horário online, o barbeiro acompanha a agenda do dia e o dono vê o faturamento. Impede horários sobrepostos com regra de negócio e trava no banco.</p>
+                  <ul class="project-tags"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>SQLAlchemy</li></ul>
                 </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/API.png" class="img-fluid" alt="API Atleta">
-                <div class="portfolio-info">
-                  <p>API Atleta</p>
-                  <a href="assets/img/portfolio/API.png" title="API Atleta" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/API-atleta" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="Barbearia"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2026-11-28">28/11/2026</time></span>
+                  <span class="project-links"><a href="barbearia.html" class="project-link"><i class="bi bi-journal-text"></i> Artigo</a><a href="https://github.com/DaniloJSlima/Barbearia" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
                 </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/ChatGPT e API.png" class="img-fluid" alt="Integração de API de IA em TypeScript">
-                <div class="portfolio-info">
-                  <p>Integração de API de Inteligência Artificial em TypeScript</p>
-                  <a href="assets/img/portfolio/ChatGPT e API.png" title="Integração de API de IA em TypeScript" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/inteligencia-artificial" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Sistema Bancario.png" class="img-fluid" alt="Sistema bancário em Python">
-                <div class="portfolio-info">
-                  <p>Sistema bancário em Python</p>
-                  <a href="assets/img/portfolio/Sistema Bancario.png" title="Sistema bancário em Python" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/Sistema_bancario" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Tela de assinatura.png" class="img-fluid" alt="Tela de assinatura">
-                <div class="portfolio-info">
-                  <p>Tela de assinatura</p>
-                  <a href="assets/img/portfolio/Tela de assinatura.png" title="Tela de assinatura" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/Tela-de-assinatura" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Acessibilidade.png" class="img-fluid" alt="Acessibilidade">
-                <div class="portfolio-info">
-                  <p>Acessibilidade</p>
-                  <a href="assets/img/portfolio/Acessibilidade.png" title="Acessibilidade" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/Acessibilidade" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
+              </article>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/portfolio/Développement d'API avec TDD.png" class="img-fluid" alt="API com FastAPI utilizando TDD">
-                <div class="portfolio-info">
-                  <p>API com FastAPI utilizando TDD</p>
-                  <a href="assets/img/portfolio/Développement d'API avec TDD.png" title="API com FastAPI utilizando TDD" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="https://github.com/DaniloJSlima/API-Com-FastAPI-Utilizando-TDD" title="Ver no GitHub" class="details-link" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i></a>
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/API.png" class="glightbox project-thumb" data-gallery="projetos" title="API Atleta">
+                  <img src="assets/img/portfolio/API.png" class="img-fluid" alt="API Atleta" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>API Atleta</h3>
+                  <p>API RESTful para gerenciar atletas, treinos e exercícios, com cadastro, consulta, atualização e exclusão. O banco é versionado com migrações.</p>
+                  <ul class="project-tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li></ul>
                 </div>
-              </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="API-atleta"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2025-08-30">30/08/2025</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/API-atleta" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/ChatGPT e API.png" class="glightbox project-thumb" data-gallery="projetos" title="Integração de API de Inteligência Artificial em TypeScript">
+                  <img src="assets/img/portfolio/ChatGPT e API.png" class="img-fluid" alt="Integração de API de Inteligência Artificial em TypeScript" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>Integração de API de Inteligência Artificial em TypeScript</h3>
+                  <p>Aplicação que integra a API do ChatGPT para gerar perguntas de teste de conhecimento automaticamente.</p>
+                  <ul class="project-tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>API da OpenAI</li></ul>
+                </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="inteligencia-artificial"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2025-06-04">04/06/2025</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/inteligencia-artificial" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/Sistema Bancario.png" class="glightbox project-thumb" data-gallery="projetos" title="Sistema bancário em Python">
+                  <img src="assets/img/portfolio/Sistema Bancario.png" class="img-fluid" alt="Sistema bancário em Python" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>Sistema bancário em Python</h3>
+                  <p>Simula as operações de uma conta: depósito, saque com limite diário e extrato com o saldo. Feito no desafio da NTT DATA na DIO.</p>
+                  <ul class="project-tags"><li>Python</li></ul>
+                </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="Sistema_bancario"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2025-08-30">30/08/2025</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/Sistema_bancario" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/Tela de assinatura.png" class="glightbox project-thumb" data-gallery="projetos" title="Tela de assinatura">
+                  <img src="assets/img/portfolio/Tela de assinatura.png" class="img-fluid" alt="Tela de assinatura" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>Tela de assinatura</h3>
+                  <p>Página de planos de assinatura de um serviço de streaming, feita para praticar layout e usabilidade.</p>
+                  <ul class="project-tags"><li>HTML</li><li>CSS</li></ul>
+                </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="Tela-de-assinatura"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2024-08-19">19/08/2024</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/Tela-de-assinatura" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/Acessibilidade.png" class="glightbox project-thumb" data-gallery="projetos" title="Acessibilidade">
+                  <img src="assets/img/portfolio/Acessibilidade.png" class="img-fluid" alt="Acessibilidade" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>Acessibilidade</h3>
+                  <p>Estudo e aplicação de boas práticas de acessibilidade web: HTML semântico, alto contraste, foco visível e respeito à preferência de menos movimento.</p>
+                  <ul class="project-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="Acessibilidade"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2025-09-18">18/09/2025</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/Acessibilidade" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item">
+              <article class="project-card">
+                <a href="assets/img/portfolio/Développement d'API avec TDD.png" class="glightbox project-thumb" data-gallery="projetos" title="API com FastAPI utilizando TDD">
+                  <img src="assets/img/portfolio/Développement d'API avec TDD.png" class="img-fluid" alt="API com FastAPI utilizando TDD" loading="lazy">
+                </a>
+                <div class="project-body">
+                  <h3>API com FastAPI utilizando TDD</h3>
+                  <p>API de loja construída com Test-Driven Development: primeiro o teste que falha, depois o código que o faz passar.</p>
+                  <ul class="project-tags"><li>Python</li><li>FastAPI</li><li>Pytest</li><li>MongoDB</li></ul>
+                </div>
+                <div class="project-footer">
+                  <span class="project-date" data-repo="API-Com-FastAPI-Utilizando-TDD"><i class="bi bi-clock-history"></i> Atualizado em <time datetime="2025-08-21">21/08/2025</time></span>
+                  <span class="project-links"><a href="https://github.com/DaniloJSlima/API-Com-FastAPI-Utilizando-TDD" class="project-link" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a></span>
+                </div>
+              </article>
             </div>
 
           </div>
@@ -201,6 +243,23 @@
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <script src="assets/js/main.js"></script>
+
+  <script>
+    // Atualiza a data de cada card com a data do último push no GitHub.
+    // Se a API não responder (limite de requisições, sem internet), fica a data escrita no HTML.
+    document.querySelectorAll('.project-date[data-repo]').forEach(function (el) {
+      fetch('https://api.github.com/repos/DaniloJSlima/' + el.dataset.repo)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (repo) {
+          if (!repo || !repo.pushed_at) return;
+          var d = new Date(repo.pushed_at);
+          var t = el.querySelector('time');
+          t.setAttribute('datetime', repo.pushed_at.slice(0, 10));
+          t.textContent = d.toLocaleDateString('pt-BR');
+        })
+        .catch(function () {});
+    });
+  </script>
 
 </body>
 

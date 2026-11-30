@@ -23,6 +23,24 @@
 
   <link href="assets/css/main.css" rel="stylesheet">
 
+
+  <style>
+    .resume p { line-height: 1.75; }
+    .resume .post-intro { font-size: 17px; color: rgba(250,250,250,.85); margin-bottom: 10px; }
+    .resume .resume-item h4 { margin-top: 26px; }
+    .resume code { color: #c4b5fd; }
+    .resume pre { background: #111; border-left: 4px solid var(--accent-color); color: #ddd; padding: 18px; border-radius: 10px; overflow-x: auto; margin: 18px 0; }
+    .resume pre code { color: #ddd; font-size: 14px; }
+    .resume .diagram-box { margin: 20px 0 26px; border-radius: 10px; overflow: hidden; background: #fff; }
+    .resume .diagram-box img { display: block; width: 100%; height: auto; }
+    .resume .diagram-box::after { content: attr(data-caption); display: block; padding: 10px 14px; font-size: 13px; color: rgba(250,250,250,.7); background: #111; }
+    .er-mini { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 22px; margin: 18px 0 8px; border-radius: 12px; background: var(--surface-color); border: 1px solid rgba(255,255,255,.07); }
+    .er-col { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .er-ent { padding: 10px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); font-weight: 600; }
+    .er-ent.er-main { border-color: var(--accent-color); background: color-mix(in srgb, var(--accent-color), transparent 85%); }
+    .er-rel span { font-size: 13px; color: rgba(250,250,250,.6); padding: 10px 0; }
+    .er-rel span::before, .er-rel span::after { content: " — "; color: rgba(250,250,250,.3); }
+  </style>
 </head>
 
 <body class="resume-page">
@@ -39,7 +57,7 @@
           <li><a href="index.html">Início</a></li>
           <li><a href="Conhecimentos.html">Conhecimentos</a></li>
           <li><a href="portfolio.html">Projetos</a></li>
-          <li class="dropdown"><a href="#" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li class="dropdown"><a href="blog.html" class="active"><span>Blog</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="Banco-de-dados.html">Banco de dados</a></li>
               <li><a href="sistema.html">Sistema para restaurante</a></li>
@@ -61,8 +79,9 @@
         <div class="container">
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
-              <h1>Banco de dados</h1>
-              <p class="mb-0">Essa é uma explicação sobre o Banco de dados, SGBD (Sistema de Gerenciamento de Banco de Dados), sua arquitetura e o que existe por trás dele.</p>
+              <h1>Banco de dados na prática</h1>
+              <p class="post-meta"><i class="bi bi-calendar3"></i> Publicado em <time datetime="2026-01-15">15/01/2026</time> · Atualizado em 30/11/2026 · 5 min de leitura</p>
+              <p class="mb-0">Os conceitos de banco de dados (SGBD, modelos de dados, independência de dados e transações) explicados com o banco real que eu modelei para o meu sistema de agendamento de barbearia.</p>
             </div>
           </div>
         </div>
@@ -71,6 +90,7 @@
         <div class="container">
           <ol>
             <li><a href="index.html">Início</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li class="current">Banco de dados</li>
           </ol>
         </div>
@@ -82,104 +102,102 @@
 
       <div class="container">
 
-        <div class="row">
+        <div class="row justify-content-center">
 
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">O que é o Banco de dados?</h3>
+          <div class="col-lg-9" data-aos="fade-up" data-aos-delay="100">
 
-            <div class="resume-item pb-0">
-              <h4>Surgimento do Banco de dados</h4>
-              <p><em>Banco de dados é um conjunto organizado de dados e informações, armazenados de forma estruturada para facilitar o acesso, a consulta e a atualização.
-Ele é controlado por um SGBD (Sistema de Gerenciamento de Banco de Dados), que surgiu na década de 1970 como uma forma de melhorar a organização, o armazenamento e o gerenciamento dos dados.</em></p>
-<p><em>O SGBD permite que múltiplos usuários utilizem o mesmo banco de dados ao mesmo tempo, sem que ocorram conflitos ou perda de informações. Ele também garante a integridade dos dados, ou seja, assegura que as informações permaneçam corretas e consistentes mesmo após diversas operações. Além disso, oferece mecanismos de segurança, controlando quem pode acessar determinadas informações e quais ações cada usuário está autorizado a realizar.</em></p>
-<p><em>Outro ponto fundamental é o controle de transações. Em sistemas como bancos, lojas virtuais ou aplicativos financeiros, é essencial que operações sejam executadas de forma completa e segura. Caso ocorra uma falha no meio do processo, o SGBD consegue restaurar o estado anterior dos dados, evitando inconsistências. Esse controle é baseado em princípios conhecidos como ACID (Atomicidade, Consistência, Isolamento e Durabilidade), que garantem confiabilidade nas operações.</em></p>
-<p><em>Os SGBDs começaram a ganhar destaque na década de 1970, principalmente com a evolução dos modelos de banco de dados relacionais. Um dos marcos históricos foi o desenvolvimento do modelo relacional por Edgar F. Codd, que revolucionou a forma como os dados eram organizados, propondo o uso de tabelas relacionadas entre si. A partir disso, surgiram diversos sistemas amplamente utilizados até hoje, como MySQL, PostgreSQL, Oracle Database e Microsoft SQL Server.</em></p>
-<p><em>Atualmente, praticamente todos os sistemas que utilizamos dependem de um SGBD, desde redes sociais e aplicativos de mensagens até sistemas hospitalares e plataformas de streaming. Sempre que você faz login em um site, realiza uma compra online ou salva uma informação em um aplicativo, existe um SGBD trabalhando nos bastidores para armazenar e gerenciar esses dados com segurança e eficiência.</em></p>
-<p><em>Portanto, o SGBD é uma das tecnologias mais importantes da computação moderna. Ele não apenas organiza dados, mas garante que eles sejam acessíveis, confiáveis e protegidos. Para quem deseja atuar na área de tecnologia, compreender o funcionamento de um Sistema de Gerenciamento de Banco de Dados é um passo essencial para entender como os sistemas realmente funcionam por trás das telas que utilizamos todos os dias.</em></p>
-            </div>
-            
+            <p class="post-intro">Quando estudei banco de dados, os conceitos pareciam abstratos: modelo conceitual, lógico, físico, ACID, independência de dados. Eles só fizeram sentido quando precisei decidir como guardar os dados do <a href="barbearia.html">sistema de agendamento para barbearia</a>. Neste post eu explico cada conceito e mostro onde ele aparece nesse projeto.</p>
 
-            <h3 class="resume-title">Componentes Principais da Arquitetura:</h3>
+            <h3 class="resume-title">O que é um banco de dados e um SGBD</h3>
             <div class="resume-item">
-              <h5>Modelos de dados</h5>
-              <p><em>Modelagem de dados é uma forma de representar os dados visuais, com objetivo de ilustrar os tipos de dados usados, mostrando como os dados são organizados, relações entre esses tipos de dados, a forma como os dados podem ser agrupados.</em></p>
-              <h5>Tipos de Modelos de dados</h5>
-              <p>Os modelos de dados podem ser divididos em 3 categorias, cada uma mais técnica que a anterior, e que se complementam:</p>
+              <p>Banco de dados é um conjunto organizado de dados, guardado de forma estruturada para facilitar a consulta e a atualização. Quem controla esse banco é o SGBD (Sistema de Gerenciamento de Banco de Dados), como o PostgreSQL, o MySQL, o Oracle ou o SQL Server.</p>
+              <p>O SGBD faz muito mais do que guardar dados. Ele permite que vários usuários usem o banco ao mesmo tempo sem conflito, garante que as informações continuem corretas depois de muitas operações e controla quem pode ler ou alterar cada informação.</p>
+              <p>Os SGBDs ganharam força na década de 1970, com o modelo relacional proposto por Edgar F. Codd: organizar os dados em tabelas que se relacionam entre si. É esse modelo que uso na barbearia, com o <strong>PostgreSQL</strong>.</p>
+            </div>
+
+            <h3 class="resume-title">Modelos de dados: do conceitual ao físico</h3>
+            <div class="resume-item">
+              <p>Modelar dados é representar quais informações existem, como se organizam e como se relacionam. O projeto passa por três níveis, cada um mais técnico que o anterior.</p>
+
+              <h4>1. Modelo conceitual</h4>
+              <p>É o nível mais abstrato: mostra as entidades do negócio e como elas se relacionam, sem falar de tabelas ou tipos de dados. Serve para conversar com quem entende do negócio, não de banco.</p>
+              <p><strong>Na barbearia:</strong> um cliente marca vários agendamentos, um barbeiro atende vários agendamentos e cada agendamento é de um serviço.</p>
+              <div class="er-mini" role="img" aria-label="Modelo conceitual: Cliente e Barbeiro se relacionam 1 para N com Agendamento, e Agendamento N para 1 com Serviço">
+                <div class="er-col">
+                  <span class="er-ent">Cliente</span>
+                  <span class="er-ent">Barbeiro</span>
+                </div>
+                <div class="er-col er-rel"><span>1 : N</span><span>1 : N</span></div>
+                <div class="er-col"><span class="er-ent er-main">Agendamento</span></div>
+                <div class="er-col er-rel"><span>N : 1</span></div>
+                <div class="er-col"><span class="er-ent">Serviço</span></div>
+              </div>
+
+              <h4>2. Modelo lógico</h4>
+              <p>Detalha as entidades com seus atributos e as ligações entre elas, mas ainda sem depender de um SGBD específico.</p>
+              <p><strong>Na barbearia:</strong> percebi que cliente e barbeiro têm os mesmos dados (nome, e-mail, senha), então virou uma entidade só, <code>Usuario</code>, com um campo <code>papel</code>. Por isso <code>Agendamento</code> se liga duas vezes a <code>Usuario</code>.</p>
+              <div class="diagram-box" data-caption="Diagrama de classes do sistema da barbearia (modelo lógico)">
+                <img src="assets/img/barbearia/classes.png" alt="Diagrama de classes: Usuario, Agendamento e Servico">
+              </div>
+
+              <h4>3. Modelo físico</h4>
+              <p>É a estrutura real no SGBD escolhido: tabelas, colunas, tipos de dados, chaves e índices.</p>
+              <p><strong>Na barbearia:</strong> o preço virou <code>NUMERIC(10,2)</code> (nunca <code>float</code>, que erra centavos), as datas viraram <code>TIMESTAMP</code> e criei índices nas colunas mais consultadas, como o início do agendamento.</p>
+              <div class="diagram-box" data-caption="Modelo físico no PostgreSQL: tabelas, tipos, chaves primárias (PK) e estrangeiras (FK)">
+                <img src="assets/img/barbearia/der.png" alt="Diagrama entidade-relacionamento das tabelas usuario, agendamento e servico">
+              </div>
+            </div>
+
+            <h3 class="resume-title">Arquitetura ANSI-SPARC e independência de dados</h3>
+            <div class="resume-item">
+              <p>A arquitetura ANSI-SPARC, proposta na década de 1970 pelo American National Standards Institute, separa o banco em três níveis:</p>
               <ul>
-                <li>Modelos conceituais:</li>
-                <p>Os modelos de dados conceituais são os mais abstratos. Eles representam a primeira fase do projeto, onde são definidos os principais tipos de dados que irão existir no sistema.
-Normalmente, são representados por diagramas, que ilustram um negócio ou projeto de forma simples, mostrando entidades e relacionamentos.</p>
+                <li><strong>Externo:</strong> o que cada usuário ou aplicação enxerga.</li>
+                <li><strong>Conceitual:</strong> a estrutura completa dos dados e suas regras.</li>
+                <li><strong>Interno:</strong> como os dados são gravados fisicamente no disco.</li>
               </ul>
+              <p>Essa separação gera a <strong>independência de dados</strong>: dá para mudar um nível sem quebrar o de cima. Na <em>independência física</em>, mudar como os dados são guardados (um índice novo, por exemplo) não exige mudar as aplicações. Na <em>independência lógica</em>, mudar a estrutura conceitual (uma coluna nova) não quebra as visões que não usam essa coluna.</p>
+              <p><strong>Na barbearia:</strong> o código Python nunca escreve SQL de criação de tabela. Ele trabalha com as classes do ORM (SQLAlchemy), e a estrutura do banco muda por <strong>migrações</strong> versionadas (Alembic). Criar um índice novo é uma migração; as telas e as regras de negócio continuam iguais.</p>
+              <pre><code>$ flask db migrate -m "estrutura inicial: usuario, servico, agendamento"
+  Detected added table 'usuario'
+  Detected added index 'ix_agendamento_inicio'
+$ flask db upgrade</code></pre>
+            </div>
+
+            <h3 class="resume-title">Integridade: o banco também valida</h3>
+            <div class="resume-item">
+              <p>Um erro comum é deixar todas as validações só no código. Se o código tiver um bug, dados inválidos entram no banco. Por isso coloquei as regras mais importantes no próprio PostgreSQL:</p>
               <ul>
-                <li>Modelos de dados lógicos:</li>
-                <p>Os modelos de dados lógicos já são um nível intermediário. Eles apresentam mais detalhes que o modelo conceitual, organizando melhor os dados e suas relações.
-Mesmo sendo mais detalhados, ainda não dependem de um SGBD específico (Sistema de Gerenciamento de Banco de Dados).</p>
-              </ul>
-              <ul>
-                <li>Modelos físicos:</li>
-                <p>Os modelos de dados físicos representam a estrutura real do banco de dados. Nesse nível, os dados já são organizados em tabelas, colunas, tipos de dados e índices, de acordo com o SGBD utilizado.
-Esse modelo mostra exatamente como o banco será implementado no sistema.</p>
+                <li><code>CHECK (preco &gt;= 0)</code>: nenhum serviço com preço negativo.</li>
+                <li><code>CHECK (duracao_min &gt; 0)</code>: todo serviço dura algum tempo.</li>
+                <li><code>CHECK (fim &gt; inicio)</code>: um agendamento não termina antes de começar.</li>
+                <li><code>CHECK</code> no papel e na situação: só valores válidos, como <em>cliente</em>, <em>barbeiro</em> e <em>admin</em>.</li>
+                <li><code>UNIQUE</code> no e-mail e chaves estrangeiras ligando agendamento, usuário e serviço.</li>
               </ul>
             </div>
 
+            <h3 class="resume-title">Transações e ACID na prática</h3>
             <div class="resume-item">
-              <h4>A classificação de abstração</h4>
-              <p><em>ANSI-SPARC</em></p>
-              <p>Esse modelo foi proposto pelo American National Standards Institute (ANSI) e pelo Standards Planning and Requirements Committee (SPARC) na década de 1970. Ele tem o objetivo de separar a forma de como são vistos os dados pelo usuário da forma como são armazenados fisicamente.</p>
+              <p>Uma transação é um conjunto de operações que precisa acontecer por inteiro ou não acontecer. As propriedades <strong>ACID</strong> garantem isso:</p>
+              <ul>
+                <li><strong>Atomicidade:</strong> tudo ou nada.</li>
+                <li><strong>Consistência:</strong> o banco sai de um estado válido para outro estado válido.</li>
+                <li><strong>Isolamento:</strong> transações ao mesmo tempo não atrapalham uma à outra.</li>
+                <li><strong>Durabilidade:</strong> depois de confirmada, a operação não se perde.</li>
+              </ul>
+              <p><strong>Na barbearia:</strong> o risco real é dois clientes confirmarem o mesmo horário no mesmo segundo. As duas requisições veriam o horário livre e as duas gravariam. Para evitar isso, a confirmação trava a linha do barbeiro dentro da transação:</p>
+              <pre><code>SELECT * FROM usuario WHERE id = :barbeiro_id FOR UPDATE;
+-- confere de novo se o horário está livre
+INSERT INTO agendamento (...) VALUES (...);
+COMMIT;</code></pre>
+              <p>A segunda requisição espera a primeira terminar. Quando consegue a trava, o horário já está ocupado e ela recebe o aviso de indisponível. É o <strong>isolamento</strong> do ACID resolvendo um problema de verdade.</p>
             </div>
 
-          </div>
-
-         <!-- <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Professional Experience</h3>
+            <h3 class="resume-title">O que eu levo disso</h3>
             <div class="resume-item">
-              <h4>Independencia de dados</h4>
-              <h5>O que é a independencia de dados?</h5>
-              <p><em>Experion, New York, NY </em></p>
-              <ul>
-                <li>Lead in the design, development, and implementation of the graphic, layout, and production communication materials</li>
-                <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the project. </li>
-                <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of the design</li>
-                <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-              </ul>
+              <p>Modelar antes de programar economizou retrabalho: a decisão de juntar cliente e barbeiro em <code>Usuario</code> e de copiar o preço para o agendamento (para um reajuste não mudar o histórico) saiu do modelo, não do código. E colocar as regras no banco me deu uma segunda camada de proteção que o código sozinho não dá.</p>
+              <p><a href="barbearia.html">Veja o sistema da barbearia completo →</a></p>
             </div>
-
-            <div class="resume-item">
-              <h4>Graphic design specialist</h4>
-              <h5>2017 - 2018</h5>
-              <p><em>Stepping Stone Advertising, New York, NY</em></p>
-              <ul>
-                <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and advertisements).</li>
-                <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-                <li>Recommended and consulted with clients on the most appropriate graphic design</li>
-                <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-              </ul>
-            </div>
-             <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Senior graphic design specialist</h4>
-              <h5>2019 - Present</h5>
-              <p><em>Experion, New York, NY </em></p>
-              <ul>
-                <li>Lead in the design, development, and implementation of the graphic, layout, and production communication materials</li>
-                <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the project. </li>
-                <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of the design</li>
-                <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-              </ul>
-            </div>
-
-            <div class="resume-item">
-              <h4>Graphic design specialist</h4>
-              <h5>2017 - 2018</h5>
-              <p><em>Stepping Stone Advertising, New York, NY</em></p>
-              <ul>
-                <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and advertisements).</li>
-                <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-                <li>Recommended and consulted with clients on the most appropriate graphic design</li>
-                <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-              </ul>
-            </div>
-            -->
 
           </div>
 
